@@ -72,4 +72,6 @@ Speiain is the language of Lika in the World of Nations setting, a Minecraft wor
 - Code: Lezpllz (@selnoz).
 - Docs: saint (@debug-cli).
 
-No license yet. All rights reserved by the author until one is added.
+## License
+
+Free to use under the [Speiain Translator License](LICENSE). Unmodified copies must keep the credit to Lezpllz. Modified versions do not need to credit the author.
