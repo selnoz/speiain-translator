@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speiain Translator</title>
+<meta name="claude:search" content="A translator between English and Speiain, a made-up word-game language. Type in one box and the translation appears as you type, in either direction, with a copy button.">
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1d1a18;--dim:#6b635c;--line:#d9d2c8;--red:#c4161c}
+@media (prefers-color-scheme:dark){:root{--bg:#161314;--card:#221e1f;--ink:#f1ece6;--dim:#a89f98;--line:#3a3334;--red:#ef4a4f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Segoe UI,sans-serif;padding:24px 16px}
+main{max-width:720px;margin:auto}
+h1{margin:0 0 4px;font-size:1.8rem;border-bottom:4px solid var(--red);padding-bottom:8px}
+p{color:var(--dim)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button{cursor:pointer}button:hover{border-color:var(--red)}
+textarea,#out{display:block;width:100%;min-height:140px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+textarea{resize:vertical}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid var(--red)}
+label,.lab{display:block;font-weight:600;margin:16px 0 4px}
+.rules{font-size:.9rem;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<h1>Speiain Translator</h1>
+<p>The language of Lika.</p>
+<div class="bar">
+<select id="dir" aria-label="Direction"><option value="E">English → Speiain</option><option value="S">Speiain → English</option></select>
+<button id="swap" type="button">⇄ Swap</button>
+<button id="copy" type="button">Copy result</button>
+<button id="clear" type="button">Clear</button>
+</div>
+<label for="in" id="inlab">English</label>
+<textarea id="in" placeholder="Type here..." autofocus></textarea>
+<span class="lab" id="outlab">Speiain</span>
+<div id="out" aria-live="polite"></div>
+<p class="rules">Rules: the last letter of each word moves to the front (nation → nnatio). Words ending in “ing” keep their order, and “ing” becomes “vos” (fighting → fightvos).</p>
+</main>
+<script id="core">
+const isUp = c => c !== c.toLowerCase() && c === c.toUpperCase();
+const noLower = w => w === w.toUpperCase();
+function word(w, dir) {
+  if (/\p{N}/u.test(w)) return w;
+  const from = dir === 'E' ? 'ing' : 'vos', to = dir === 'E' ? 'vos' : 'ing';
+  if (w.slice(-3).toLowerCase() === from) {
+    const stem = w.slice(0, -3), end = w.slice(-3);
+    if (end === end.toUpperCase()) return stem + to.toUpperCase();
+    if (!stem && isUp(end[0])) return to[0].toUpperCase() + to.slice(1);
+    return stem + to;
+  }
+  const c = Array.from(w);
+  if (c.length < 2) return w;
+  const title = isUp(c[0]) && !noLower(w);
+  if (dir === 'E') {
+    let last = c.pop();
+    if (title) { last = last.toUpperCase(); c[0] = c[0].toLowerCase(); }
+    return last + c.join('');
+  }
+  let first = c.shift();
+  if (title) { first = first.toLowerCase(); c[0] = c[0].toUpperCase(); }
+  return c.join('') + first;
+}
+function translate(text, dir) {
+  const base = "[\\p{L}\\p{M}\\p{N}]+(?:['’][\\p{L}\\p{M}\\p{N}]+)*";
+  // Speiain words can end in an apostrophe (don't -> tdon')
+  const re = new RegExp(dir === 'S' ? base + "['’]?" : base, 'gu');
+  return text.replace(re, (w, at) => {
+    if (/['’]$/.test(w) && /['‘’]/.test(text[at - 1] || '')) return word(w.slice(0, -1), dir) + w.slice(-1);
+    return word(w, dir);
+  });
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+function run() {
+  const d = $('dir').value;
+  $('inlab').textContent = d === 'E' ? 'English' : 'Speiain';
+  $('outlab').textContent = d === 'E' ? 'Speiain' : 'English';
+  $('out').textContent = translate($('in').value, d);
+}
+const changed = el => el.dispatchEvent(new Event('input', {bubbles: true}));
+$('in').addEventListener('input', run);
+$('dir').addEventListener('input', run);
+$('swap').onclick = () => {
+  const result = $('out').textContent;
+  $('dir').value = $('dir').value === 'E' ? 'S' : 'E';
+  $('in').value = result;
+  changed($('dir')); changed($('in'));
+};
+$('clear').onclick = () => { $('in').value = ''; changed($('in')); $('in').focus(); };
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('out').textContent); $('copy').textContent = 'Copied!'; }
+  catch { getSelection().selectAllChildren($('out')); $('copy').textContent = 'Press Ctrl+C'; }
+  setTimeout(() => $('copy').textContent = 'Copy result', 1500);
+};
+run();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
