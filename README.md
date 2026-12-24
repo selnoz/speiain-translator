@@ -69,7 +69,7 @@ Speiain is the language of Lika In my upcoming HOI4 mode that was used in World 
 
 ## Credits
 
-- Code: Lezpllz (@selnoz).
-- Docs: saint (@debug-cli).
+- Code: Lezpllz (@selnoz). (With Claude entirely)
+- Docs: saint (@debug-cli). Vibe coded with unknown model
 
 No license yet. All rights reserved by the author until one is added.
