@@ -65,8 +65,3 @@ Invariants:
 
 - Attach the HTML and EXE to a GitHub release by hand.
 - The current release is v1.0 at https://github.com/selnoz/speiain-translator/releases/tag/v1.0
-
-## Credits
-
-- Code: Lezpllz (@selnoz).
-- Docs: saint (@debug-cli).
