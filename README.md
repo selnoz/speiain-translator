@@ -72,4 +72,6 @@ Speiain is the language of Lika In my upcoming HOI4 mode that was used in World 
 - Code: Lezpllz (@selnoz). (With Claude entirely)
 - Docs: saint (@debug-cli). Vibe coded with unknown model
 
-No license yet. All rights reserved by the author until one is added.
+## License
+
+Free to use under the [Speiain Translator License](LICENSE). Unmodified copies must keep the credit to Lezpllz. Modified versions do not need to credit the author. The license is based on MIT and was inspired by Lezpllz's own rules for the project.
