@@ -1,0 +1,1 @@
+# speiain-translator
