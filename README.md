@@ -58,7 +58,7 @@ Full sentence example: "Kima led the nation, fighting for Lika." becomes "Akim d
 
 ## About Speiain
 
-Speiain is the language of Lika in the World of Nations setting, a Minecraft world with a HOI4-style story. People in Lika first spoke Konish. In 1437 Kima led a civil war against Tinti, also known as Konland. Near the coast of Lika, Tagnian sailors whose ships had wrecked in a storm joined his army, and their languages mixed during and after the war to become modern Speiain. Kima made Kimagrad his new capital, and Speia, Seawa, and Seawaria are the Speiain-speaking nations. The fuller history belongs to the author, Lezpllz.
+Speiain is the language of Lika In my upcoming HOI4 mode that was used in World of Nations on our Minecraft World. People in Lika first spoke Konish. In 1437 Kima led a civil war against Tinti, also known as Konland. Near the coast of Lika, Tagnian sailors whose ships had wrecked in a storm joined his army, and their languages mixed during and after the war to become modern Speiain. Kima made Kimagrad his new capital, and Speia, Seawa, and Seawaria are the Speiain-speaking nations. The fuller history belongs to the author, Lezpllz.
 
 ## Project files
 
